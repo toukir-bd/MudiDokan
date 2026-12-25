@@ -1,0 +1,44 @@
+
+
+//Font-Declaration
+:root {
+  --font-primary: var(--font-urbanist);
+  --font-heading: var(--font-momo);
+}
+
+body {
+  font-family: var(--font-primary), sans-serif;
+}
+
+h1,
+h2,
+h3,
+div{
+  font-family: var(--font-heading),system-ui,sans-serif;
+}
+
+h4,
+h5,
+h6,
+p{
+  font-family: var(--font-primary), serif;
+}
+
+button, span, label, input, textarea, select, option, li, ul, ol,table,Panel,time{
+  font-family: var(--font-primary), serif;
+}
+
+.head, title, .card-title, .card-head{
+  font-family: var(--font-heading),system-ui,sans-serif;
+}
+
+.focus-title,
+.focus-title span {
+  font-family: var(--font-heading),system-ui,sans-serif;
+}
+
+a{
+  font-family: var(--font-primary), serif;
+  @apply inline-flex;
+}
+

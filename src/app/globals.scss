@@ -1,0 +1,57 @@
+
+// @import "tailwindcss";
+@use "tailwindcss";
+@use "scss/font";
+@use "scss/marquee";
+@use "scss/buttons";
+@use "scss/splashtext";
+@use "scss/loader";
+@use "scss/relvovisual";
+@use "scss/studio-partner";
+@use "scss/responsive";
+
+@font-face {
+  font-family: "Inter Invoice";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/inter/inter-latin-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter Invoice";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/inter/inter-latin-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter Invoice";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/inter/inter-latin-700.woff2") format("woff2");
+}
+
+body.contact-modal-open .cursor-trail {
+  display: none !important;
+}
+
+@theme{
+  --color-primary: #BBFF00;
+  --color-secondary: #060F0F;
+}
+
+@layer utilities {
+  .bg-primary {
+    background-color: var(--color-primary);
+  }
+  .text-secondary {
+    color: var(--color-secondary);
+  }
+}
+
+#aos-workspace button {
+  border-radius: 9999px;
+}

@@ -1,0 +1,54 @@
+
+.door-panel {
+  transition: transform 0.65s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.loader-spinner {
+  animation: relvo-loader-spin 1s linear infinite;
+}
+
+@keyframes relvo-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.door-left-open {
+  transform: translateX(-100%);
+}
+
+.door-right-open {
+  transform: translateX(100%);
+}
+
+.door-logo {
+  animation: door-logo-intro 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes door-logo-intro {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  35% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  55%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door-panel,
+  .door-logo,
+  .loader-spinner {
+    animation: none;
+    transition: none;
+  }
+}
