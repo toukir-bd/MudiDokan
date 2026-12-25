@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { urbanist, momo } from "./fonts/fonts";
 
 export const metadata: Metadata = {
-  title: { default: "MudiDokan | Inventory & Sales", template: "%s | MudiDokan" },
-  description: "Manage product inventory, checkout, and sales in one workspace.",
+  title: { default: "MudiDokan | Store Workspace", template: "%s | MudiDokan" },
+  description: "Manage products, inventory, checkout, and sales in one store workspace.",
   applicationName: "MudiDokan",
   robots: { index: false, follow: false },
 };

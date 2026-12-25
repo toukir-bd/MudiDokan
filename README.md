@@ -1,6 +1,6 @@
 # MudiDokan
 
-MudiDokan is a small-store inventory and checkout workspace built with Next.js. Its interface follows the dark, lime-accented Relvo AOS visual style.
+MudiDokan is a small-store inventory and checkout workspace built with Next.js. The dashboard uses a dark canvas, lime accents, rounded navigation, and soft cards.
 
 ## Current starter features
 
@@ -29,7 +29,7 @@ The current UI is local-only. Before using real store data or multiple staff/dev
 - `MUDIDOKAN_ADMIN_PASSWORD`
 - `MUDIDOKAN_SESSION_SECRET` (random, at least 32 characters)
 
-The next integration step is to connect the UI to authenticated server routes backed by Supabase and migrate browser data once. The existing AOS uses a custom owner session with Supabase storage; it does not use NextAuth. MudiDokan can follow that same setup.
+The current UI is not connected to Supabase yet. The schema in `supabase/mudidokan.sql` is the starting point for a future shared, authenticated store workspace.
 
 ## CSV example
 

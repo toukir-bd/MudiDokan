@@ -1,57 +1,69 @@
 
 // @import "tailwindcss";
 @use "tailwindcss";
-@use "scss/font";
-@use "scss/marquee";
-@use "scss/buttons";
-@use "scss/splashtext";
-@use "scss/loader";
-@use "scss/relvovisual";
-@use "scss/studio-partner";
-@use "scss/responsive";
-
-@font-face {
-  font-family: "Inter Invoice";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./fonts/inter/inter-latin-400.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Inter Invoice";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("./fonts/inter/inter-latin-600.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Inter Invoice";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("./fonts/inter/inter-latin-700.woff2") format("woff2");
-}
-
-body.contact-modal-open .cursor-trail {
-  display: none !important;
-}
 
 @theme{
   --color-primary: #BBFF00;
   --color-secondary: #060F0F;
 }
 
-@layer utilities {
-  .bg-primary {
-    background-color: var(--color-primary);
+@layer base {
+  body {
+    background: var(--color-secondary);
+    color: white;
+    font-family: var(--font-urbanist), sans-serif;
   }
-  .text-secondary {
-    color: var(--color-secondary);
+
+  h1, h2, h3 {
+    font-family: var(--font-momo), var(--font-urbanist), sans-serif;
   }
 }
 
-#aos-workspace button {
-  border-radius: 9999px;
+@layer components {
+  .workspace-button {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    gap: .5rem;
+    border: 0;
+    border-radius: 9999px;
+    padding: 0 1.5rem 0 .25rem;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .025em;
+    line-height: 1.25;
+    text-transform: capitalize;
+    cursor: pointer;
+    transition: color 180ms ease, background-color 180ms ease;
+  }
+
+  .workspace-button:focus-visible {
+    outline: 2px solid rgb(187 255 0 / 60%);
+    outline-offset: 2px;
+  }
+
+  .workspace-button:disabled {
+    cursor: not-allowed;
+    opacity: .4;
+  }
+
+  .workspace-button--primary {
+    background: rgb(187 255 0 / 12%);
+    color: #bbff00;
+  }
+
+  .workspace-button--primary:hover:not(:disabled) {
+    background: rgb(187 255 0 / 20%);
+    color: #d0ff55;
+  }
+
+  .workspace-button--neutral {
+    background: rgb(255 255 255 / 4%);
+    color: rgb(255 255 255 / 75%);
+  }
+
+  .workspace-button--neutral:hover:not(:disabled) {
+    background: rgb(255 255 255 / 9%);
+    color: #fff;
+  }
 }
