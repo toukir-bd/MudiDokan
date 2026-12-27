@@ -226,16 +226,16 @@ export default function MudiDokanApp() {
   const pageTitle: Record<StorePage, string> = { dashboard: "Business Overview", analytics: "Business Analytics", products: "Product Inventory", sell: "New Sale", sales: "Sales History" };
 
   return (
-    <main className="relative min-h-screen overflow-x-clip bg-secondary text-white">
+    <main className="relative min-h-screen overflow-x-clip bg-secondary">
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 opacity-40" style={{ backgroundImage: "linear-gradient(rgb(187 255 0 / 7%) 1px, transparent 1px), linear-gradient(90deg, rgb(187 255 0 / 7%) 1px, transparent 1px)", backgroundSize: "3px 3px" }} />
-      <div aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-0 h-[300px] w-[800px] rounded-full bg-primary/5 blur-[140px]" />
-      <div aria-hidden="true" className="pointer-events-none fixed bottom-0 right-0 z-0 h-[300px] w-[800px] rounded-full bg-primary/5 blur-[140px]" />
+      <div aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-0 h-[700px] w-[800px] rounded-full bg-[#CD2DFF]/50 blur-[340px]" />
+      <div aria-hidden="true" className="pointer-events-none fixed bottom-0 right-0 z-0 h-[700px] w-[800px] rounded-full bg-[#5A79FF]/50 blur-[340px]" />
       <div className="relative flex min-h-screen">
         <WorkspaceSidebar activePage={page} mobileOpen={mobileNavOpen} cartQuantity={cartQuantity} onNavigate={(nextPage) => { setPage(nextPage); setQuery(""); setMobileNavOpen(false); }} onClose={() => setMobileNavOpen(false)} />
         <section className="relative min-w-0 flex-1">
           <WorkspaceHeader activePage={page} query={query} onQueryChange={setQuery} onOpenMenu={() => setMobileNavOpen(true)} />
           <div className="relative mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-7 sm:py-8 lg:px-10 lg:pb-20 lg:pt-12">
-            {notice && <div role="status" className="mb-5 flex items-center justify-between rounded-xl border border-primary/15 bg-primary/[.06] px-4 py-3 text-sm text-white/80"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Dismiss" className="ml-4 text-white/50"><X size={16} /></button></div>}
+            {notice && <div role="status" className="mb-5 flex items-center justify-between rounded-xl border border-primary/15 bg-primary/[.06] px-4 py-3 text-sm"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Dismiss" className="ml-4"><X size={16} /></button></div>}
             {page === "dashboard" && <DashboardPage products={products} sales={sales} onNavigate={setPage} />}
             {page === "analytics" && <AnalyticsPage products={products} sales={sales} />}
             {page === "products" && <ProductsPage products={filteredProducts} productCount={products.length} totalStock={totalStock} salesCount={sales.length} hasProducts={products.length > 0} query={query} onQueryChange={setQuery} onAddProduct={() => setShowProductModal(true)} onImportCsv={importCsv} />}
