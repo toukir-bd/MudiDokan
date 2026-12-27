@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import { ProductsPage } from "./pages/ProductsPage";
 import { SalesPage } from "./pages/SalesPage";
 import { SellPage } from "./pages/SellPage";
+import { AnalyticsPage, DashboardPage } from "./pages/BusinessPages";
 import { ProductModal } from "./modals/ProductModal";
 import { ScannerModal } from "./modals/ScannerModal";
 import { WorkspaceHeader } from "./shared/WorkspaceHeader";
@@ -17,7 +18,7 @@ export default function MudiDokanApp() {
   const [products, setProducts] = useState<Product[]>([]);
   const [sales, setSales] = useState<Sale[]>([]);
   const [storageLoaded, setStorageLoaded] = useState(false);
-  const [page, setPage] = useState<StorePage>("products");
+  const [page, setPage] = useState<StorePage>("dashboard");
   const [query, setQuery] = useState("");
   const [cart, setCart] = useState<{ productId: string; quantity: number }[]>([]);
   const [showProductModal, setShowProductModal] = useState(false);
@@ -222,7 +223,7 @@ export default function MudiDokanApp() {
     setNotice(`${sale.number} completed.`);
   }
 
-  const pageTitle: Record<StorePage, string> = { products: "Product Inventory", sell: "New Sale", sales: "Sales History" };
+  const pageTitle: Record<StorePage, string> = { dashboard: "Business Overview", analytics: "Business Analytics", products: "Product Inventory", sell: "New Sale", sales: "Sales History" };
 
   return (
     <main className="relative min-h-screen overflow-x-clip bg-secondary text-white">
@@ -235,6 +236,8 @@ export default function MudiDokanApp() {
           <WorkspaceHeader activePage={page} query={query} onQueryChange={setQuery} onOpenMenu={() => setMobileNavOpen(true)} />
           <div className="relative mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-7 sm:py-8 lg:px-10 lg:pb-20 lg:pt-12">
             {notice && <div role="status" className="mb-5 flex items-center justify-between rounded-xl border border-primary/15 bg-primary/[.06] px-4 py-3 text-sm text-white/80"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Dismiss" className="ml-4 text-white/50"><X size={16} /></button></div>}
+            {page === "dashboard" && <DashboardPage products={products} sales={sales} onNavigate={setPage} />}
+            {page === "analytics" && <AnalyticsPage products={products} sales={sales} />}
             {page === "products" && <ProductsPage products={filteredProducts} productCount={products.length} totalStock={totalStock} salesCount={sales.length} hasProducts={products.length > 0} query={query} onQueryChange={setQuery} onAddProduct={() => setShowProductModal(true)} onImportCsv={importCsv} />}
             {page === "sell" && <SellPage products={products} filteredProducts={filteredProducts} cart={cart} query={query} cartTotal={cartTotal} productCount={products.length} totalStock={totalStock} salesCount={sales.length} onQueryChange={setQuery} onAddByCode={addByCode} onAddToCart={addToCart} onChangeQuantity={changeCartQuantity} onCompleteSale={finishSale} onOpenScanner={() => void openScanner()} />}
             {page === "sales" && <SalesPage sales={sales} productCount={products.length} totalStock={totalStock} salesCount={sales.length} query={query} onQueryChange={setQuery} />}

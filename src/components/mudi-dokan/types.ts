@@ -28,7 +28,7 @@ export type Sale = {
   profit: number;
 };
 
-export type StorePage = "products" | "sell" | "sales";
+export type StorePage = "dashboard" | "analytics" | "products" | "sell" | "sales";
 
 export type ProductDraft = {
   name: string;

@@ -1,9 +1,11 @@
 "use client";
 
-import { Boxes, ClipboardList, ShoppingCart, X } from "lucide-react";
+import { Boxes, ChartNoAxesCombined, ClipboardList, LayoutDashboard, ShoppingCart, X } from "lucide-react";
 import type { StorePage } from "../types";
 
 const navItems = [
+  { id: "dashboard", label: "Dashboard", Icon: LayoutDashboard },
+  { id: "analytics", label: "Analytics", Icon: ChartNoAxesCombined },
   { id: "products", label: "Products", Icon: Boxes },
   { id: "sell", label: "Sell", Icon: ShoppingCart },
   { id: "sales", label: "Sales", Icon: ClipboardList },

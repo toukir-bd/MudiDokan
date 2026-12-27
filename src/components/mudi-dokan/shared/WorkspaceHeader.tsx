@@ -4,6 +4,8 @@ import { Menu, Search } from "lucide-react";
 import type { StorePage } from "../types";
 
 const pageTitles: Record<StorePage, string> = {
+  dashboard: "Business Overview",
+  analytics: "Business Analytics",
   products: "Product Inventory",
   sell: "New Sale",
   sales: "Sales History",

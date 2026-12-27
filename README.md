@@ -2,8 +2,10 @@
 
 MudiDokan is a small-store inventory and checkout workspace built with Next.js. The dashboard uses a dark canvas, lime accents, rounded navigation, and soft cards.
 
-## Current starter features
+## Current features
 
+- Business dashboard with recent sales, weekly revenue, best sellers, and low-stock alerts.
+- Sales analytics with 7, 30, and 90 day views, gross profit, margin, average order value, units per order, and stock cost value.
 - Add products with SKU, barcode/QR value, bought price, selling price, and starting stock.
 - Import products from CSV. The first row should contain `name,sku,barcode,buy price,sell price,stock` (header names are case-insensitive).
 - Add products to a cart by clicking, entering a SKU/barcode, or scanning a QR code/barcode with a supported browser camera.
