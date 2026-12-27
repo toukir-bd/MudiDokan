@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={urbanist.variable}><body className="bg-[#07100d] text-white">{children}</body></html>;
+  return <html lang="en" className={urbanist.variable}><body className="bg-[#07100d] text-slate-700">{children}</body></html>;
 }
