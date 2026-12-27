@@ -60,7 +60,7 @@ function topProducts(sales: Sale[]) {
 }
 
 function Panel({ title, detail, children, action }: { title: string; detail?: string; children: ReactNode; action?: ReactNode }) {
-  return <section className="rounded-[28px] border border-white/[.06] bg-white/[.025] p-5 sm:p-6">
+  return <section className="rounded-[28px] bg-white/[.025] p-5 backdrop-blur-[50px] sm:p-6">
     <div className="mb-5 flex flex-wrap items-start justify-between gap-2"><div><h2 className="text-lg font-semibold">{title}</h2>{detail && <p className="mt-1 text-sm text-white/45">{detail}</p>}</div>{action}</div>
     {children}
   </section>;
@@ -73,7 +73,7 @@ function MetricCard({ title, value, note, Icon, tone }: { title: string; value: 
     green: "bg-emerald-400/[.10] text-emerald-300",
     purple: "bg-violet-400/[.10] text-violet-300",
   };
-  return <article className="rounded-[24px] border border-white/[.06] bg-white/[.025] p-5">
+  return <article className="rounded-[24px] bg-white/[.025] p-5 backdrop-blur-[50px]">
     <div className="flex items-center justify-between gap-3"><p className="text-sm font-medium text-white/55">{title}</p><span className={`grid size-10 place-items-center rounded-2xl ${tones[tone]}`}><Icon size={19} /></span></div>
     <p className="mt-5 text-2xl font-semibold tracking-tight sm:text-[28px]">{value}</p>
     <p className="mt-1 text-xs text-white/40">{note}</p>
@@ -168,6 +168,6 @@ export function AnalyticsPage({ products, sales }: { products: Product[]; sales:
       </Panel>
       <LowStock products={products} />
     </div>
-    {!sales.length && <p className="mt-4 rounded-2xl border border-sky-300/10 bg-sky-300/[.04] p-4 text-sm text-sky-100/70">Analytics will build as you complete sales. Product and current stock value already reflect your inventory.</p>}
+    {!sales.length && <p className="mt-4 rounded-2xl bg-sky-300/[.04] p-4 text-sm text-sky-100/70 backdrop-blur-[50px]">Analytics will build as you complete sales. Product and current stock value already reflect your inventory.</p>}
   </>;
 }
