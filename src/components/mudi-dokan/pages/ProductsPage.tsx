@@ -23,19 +23,19 @@ export function ProductsPage({ products, productCount, totalStock, salesCount, h
       } />
       <StoreMetrics productCount={productCount} totalStock={totalStock} salesCount={salesCount} />
       <MobileSearch value={query} onChange={onQueryChange} />
-      <div className="overflow-x-auto rounded-2xl bg-white/1.5 text-sm tracking-wide backdrop-blur-[.80px]">
+      <div className="overflow-x-auto rounded-[18px] bg-white/20 shadow text-sm tracking-wide backdrop-blur-[.80px]">
         <table className="w-full min-w-[720px] text-left">
-          <thead className="bg-primary/6 text-[13px] font-normal uppercase tracking-[.5px] text-slate-700 backdrop-blur-[.55px]">
+          <thead className="bg-primary/6 text-[13px] font-normal uppercase tracking-[.5px] text-slate-900 backdrop-blur-[.55px]">
             <tr><th scope="col" className="px-4 py-3">Product</th><th scope="col" className="px-4 py-3">SKU / Barcode</th><th scope="col" className="px-4 py-3">Bought</th><th scope="col" className="px-4 py-3">Selling</th><th scope="col" className="px-4 py-3 text-right">Available</th></tr>
           </thead>
           <tbody className="divide-y divide-primary/5">
             {products.length ? products.map((item) => <tr key={item.id} className="font-medium tracking-wider backdrop-blur-[.55px] transition-colors hover:bg-white/1.5 [&_td]:!py-2">
-              <td className="px-4 py-4"><p className="font-semibold text-slate-700">{item.name}</p><p className="mt-1 text-xs font-semibold tracking-wide text-slate-700/50">{item.barcode || "No barcode"}</p></td>
-              <td className="px-4 py-4 text-slate-700/75">{item.sku || "—"}</td>
-              <td className="px-4 py-4 text-slate-700/75">{formatMoney(item.buyPrice)}</td>
-              <td className="px-4 py-4 text-slate-700/75">{formatMoney(item.sellPrice)}</td>
-              <td className={`px-4 py-4 text-right font-semibold ${item.stock < 5 ? "text-amber-300" : "text-slate-700/85"}`}>{item.stock}</td>
-            </tr>) : <tr><td colSpan={5} className="px-4 py-8 text-center text-sm font-semibold tracking-wide text-slate-700/60">{hasProducts && query.trim() ? "No products match your search." : "No products yet. Add a product or import a CSV to start tracking inventory."}</td></tr>}
+              <td className="px-4 py-4"><p className="font-semibold text-slate-900">{item.name}</p><p className="mt-1 text-xs font-semibold tracking-wide text-slate-900/50">{item.barcode || "No barcode"}</p></td>
+              <td className="px-4 py-4 text-slate-900/75">{item.sku || "—"}</td>
+              <td className="px-4 py-4 text-slate-900/75">{formatMoney(item.buyPrice)}</td>
+              <td className="px-4 py-4 text-slate-900/75">{formatMoney(item.sellPrice)}</td>
+              <td className={`px-4 py-4 text-right font-semibold ${item.stock < 5 ? "text-amber-300" : "text-slate-900/85"}`}>{item.stock}</td>
+            </tr>) : <tr><td colSpan={5} className="px-4 py-8 text-center text-sm font-semibold tracking-wide text-slate-900/60">{hasProducts && query.trim() ? "No products match your search." : "No products yet. Add a product or import a CSV to start tracking inventory."}</td></tr>}
           </tbody>
         </table>
       </div>

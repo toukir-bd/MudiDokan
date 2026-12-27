@@ -16,7 +16,7 @@ export function ScannerModal({ videoRef, error, onClose }: {
             <div className="mb-5 flex items-center justify-between gap-4"><h2 id="scanner-modal-title" className="text-[30px] font-light">Scan product code</h2><button onClick={onClose} aria-label="Close scanner" className="grid size-12 shrink-0 place-items-center rounded-full bg-red-400/20 text-red-400/70 hover:bg-red-400/30 hover:text-red-300"><X size={21} /></button></div>
             <video ref={videoRef} playsInline muted className="aspect-video w-full rounded-[24px] bg-black object-cover" />
             {error && <p role="alert" className="mt-4 text-sm font-semibold text-amber-200">{error}</p>}
-            <p className="mt-4 text-sm font-medium leading-relaxed tracking-wide text-slate-700/55">Point the camera at a QR code or supported barcode associated with a product.</p>
+            <p className="mt-4 text-sm font-medium leading-relaxed tracking-wide text-slate-900/55">Point the camera at a QR code or supported barcode associated with a product.</p>
           </section>
         </div>
       </div>

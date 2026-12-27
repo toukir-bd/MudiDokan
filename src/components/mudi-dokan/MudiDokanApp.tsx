@@ -227,9 +227,8 @@ export default function MudiDokanApp() {
 
   return (
     <main className="relative min-h-screen overflow-x-clip bg-secondary">
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 opacity-40" style={{ backgroundImage: "linear-gradient(rgb(187 255 0 / 7%) 1px, transparent 1px), linear-gradient(90deg, rgb(187 255 0 / 7%) 1px, transparent 1px)", backgroundSize: "3px 3px" }} />
-      <div aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-0 h-[700px] w-[800px] rounded-full bg-[#CD2DFF]/50 blur-[340px]" />
-      <div aria-hidden="true" className="pointer-events-none fixed bottom-0 right-0 z-0 h-[700px] w-[800px] rounded-full bg-[#5A79FF]/50 blur-[340px]" />
+      <div aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-0 h-[700px] w-[800px] rounded-full bg-[#CD2DFF]/30 blur-[340px]" />
+      <div aria-hidden="true" className="pointer-events-none fixed bottom-0 right-0 z-0 h-[700px] w-[800px] rounded-full bg-[#5A79FF]/30 blur-[340px]" />
       <div className="relative flex min-h-screen">
         <WorkspaceSidebar activePage={page} mobileOpen={mobileNavOpen} cartQuantity={cartQuantity} onNavigate={(nextPage) => { setPage(nextPage); setQuery(""); setMobileNavOpen(false); }} onClose={() => setMobileNavOpen(false)} />
         <section className="relative min-w-0 flex-1">

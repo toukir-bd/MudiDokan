@@ -36,26 +36,26 @@ export function SellPage({ products, filteredProducts, cart, query, cartTotal, p
           <div className="grid gap-3 sm:grid-cols-2">
             {filteredProducts.map((product) => <button key={product.id} type="button" onClick={() => onAddToCart(product)} disabled={!product.stock} className="rounded-[36px] bg-white/[.03] p-4 text-left transition hover:border-primary/25 disabled:opacity-40">
               <span className="flex justify-between gap-2"><span className="font-medium">{product.name}</span><Plus size={17} className="shrink-0 text-primary" /></span>
-              <span className="mt-3 flex justify-between text-sm text-slate-700/55"><span>{formatMoney(product.sellPrice)}</span><span>{product.stock} available</span></span>
+              <span className="mt-3 flex justify-between text-sm text-slate-900/55"><span>{formatMoney(product.sellPrice)}</span><span>{product.stock} available</span></span>
             </button>)}
           </div>
           {!filteredProducts.length && <div className="mt-3"><EmptyState title="No matching products" detail="Add products to inventory before starting a sale." /></div>}
         </div>
         <section aria-labelledby="cart-title" className="h-fit rounded-[36px] bg-white/[.03] p-4">
-          <div className="mb-4 flex items-center justify-between"><h2 id="cart-title" className="text-lg">Cart</h2><span className="text-xs text-slate-700/45">{itemCount} items</span></div>
+          <div className="mb-4 flex items-center justify-between"><h2 id="cart-title" className="text-lg">Cart</h2><span className="text-xs text-slate-900/45">{itemCount} items</span></div>
           {cart.length ? <div className="space-y-3">
             {cart.map((line) => {
               const product = products.find((item) => item.id === line.productId);
               if (!product) return null;
               return <div key={line.productId} className="flex items-center gap-3 border-b border-white/[.05] pb-3">
-                <div className="min-w-0 flex-1"><p className="truncate text-sm">{product.name}</p><p className="text-xs text-slate-700/45">{formatMoney(product.sellPrice)} each</p></div>
+                <div className="min-w-0 flex-1"><p className="truncate text-sm">{product.name}</p><p className="text-xs text-slate-900/45">{formatMoney(product.sellPrice)} each</p></div>
                 <div className="flex items-center gap-2"><button type="button" aria-label={`Remove one ${product.name}`} onClick={() => onChangeQuantity(product.id, -1)} className="grid size-7 place-items-center rounded-full bg-white/[.06]">−</button><span className="w-5 text-center text-sm">{line.quantity}</span><button type="button" aria-label={`Add one ${product.name}`} onClick={() => onChangeQuantity(product.id, 1)} className="grid size-7 place-items-center rounded-full bg-white/[.06]">+</button></div>
                 <span className="w-20 text-right text-sm">{formatMoney(product.sellPrice * line.quantity)}</span>
               </div>;
             })}
             <div className="flex justify-between pt-1 text-base font-semibold"><span>Total</span><span>{formatMoney(cartTotal)}</span></div>
             <button type="button" onClick={onCompleteSale} className="workspace-button workspace-button--success mt-2 w-full justify-center"><span className="workspace-button__icon"><Check size={17} /></span>Complete sale</button>
-          </div> : <p className="py-7 text-center text-sm text-slate-700/45">Cart is empty. Select a product to add it.</p>}
+          </div> : <p className="py-7 text-center text-sm text-slate-900/45">Cart is empty. Select a product to add it.</p>}
         </section>
       </div>
     </>
